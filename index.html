@@ -79,21 +79,74 @@
       </div>
     </section>
 
-    <section class="section recuerdos" id="recuerdos-2025" aria-labelledby="recuerdos-titulo">
-      <div class="section__intro"><span class="kicker">Recuerdos</span><h2 id="recuerdos-titulo">Nuestro <em>2025</em></h2><p>Toca una foto para verla completa.</p></div>
-      <!-- EDITAR: para quitar una foto, borra su <li>. Conviene que cada fila siga completa; ver README.md. -->
-      <ul class="recuerdos__lista" role="list">
-        <li class="recuerdo"><a href="assets/fotos/2025-01.webp"><img src="assets/fotos/2025-01-640.webp" srcset="assets/fotos/2025-01-640.webp 640w, assets/fotos/2025-01.webp 960w" sizes="(min-width:1200px) 19rem, (min-width:768px) 25vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Los dos abrazados junto a una escultura de piedra, bajo un techo de roca"></a></li>
-        <li class="recuerdo"><a href="assets/fotos/2025-02.webp"><img src="assets/fotos/2025-02-640.webp" srcset="assets/fotos/2025-02-640.webp 640w, assets/fotos/2025-02.webp 960w" sizes="(min-width:1200px) 19rem, (min-width:768px) 25vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Los dos frente a un espejo: un beso en la mejilla"></a></li>
-        <li class="recuerdo recuerdo--ancho"><a href="assets/fotos/2025-03.webp"><img src="assets/fotos/2025-03-640.webp" srcset="assets/fotos/2025-03-640.webp 640w, assets/fotos/2025-03.webp 1280w" sizes="(min-width:1200px) 33rem, (min-width:768px) 44vw, 92vw" width="640" height="480" loading="lazy" decoding="async" alt="Los dos sonríen a la cámara con dos banderas pequeñas sobre la mesa"></a></li>
-        <li class="recuerdo"><a href="assets/fotos/2025-04.webp"><img src="assets/fotos/2025-04-640.webp" srcset="assets/fotos/2025-04-640.webp 640w, assets/fotos/2025-04.webp 960w" sizes="(min-width:1200px) 19rem, (min-width:768px) 25vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Los dos tomados de la mano frente al espejo de una tienda"></a></li>
-        <li class="recuerdo"><a href="assets/fotos/2025-05.webp"><img src="assets/fotos/2025-05-640.webp" srcset="assets/fotos/2025-05-640.webp 640w, assets/fotos/2025-05.webp 960w" sizes="(min-width:1200px) 19rem, (min-width:768px) 25vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Una cruz de piedra iluminada dentro de una cueva"></a></li>
-        <li class="recuerdo"><a href="assets/fotos/2025-06.webp"><img src="assets/fotos/2025-06-640.webp" srcset="assets/fotos/2025-06-640.webp 640w, assets/fotos/2025-06.webp 720w" sizes="(min-width:1200px) 19rem, (min-width:768px) 25vw, 46vw" width="640" height="1138" loading="lazy" decoding="async" alt="Selfie de los dos muy juntos, con un beso al aire"></a></li>
-        <li class="recuerdo"><a href="assets/fotos/2025-07.webp"><img src="assets/fotos/2025-07-640.webp" srcset="assets/fotos/2025-07-640.webp 640w, assets/fotos/2025-07.webp 960w" sizes="(min-width:1200px) 19rem, (min-width:768px) 25vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Reflejo en un espejo, en penumbra, con el teléfono en la mano"></a></li>
-        <li class="recuerdo recuerdo--ancho"><a href="assets/fotos/2025-08.webp"><img src="assets/fotos/2025-08-640.webp" srcset="assets/fotos/2025-08-640.webp 640w, assets/fotos/2025-08.webp 1280w" sizes="(min-width:1200px) 33rem, (min-width:768px) 44vw, 92vw" width="640" height="480" loading="lazy" decoding="async" alt="Grupo sonriente en una celebración de cumpleaños con globos y luces"></a></li>
-        <li class="recuerdo"><a href="assets/fotos/2025-09.webp"><img src="assets/fotos/2025-09-640.webp" srcset="assets/fotos/2025-09-640.webp 640w, assets/fotos/2025-09.webp 960w" sizes="(min-width:1200px) 19rem, (min-width:768px) 25vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Los dos frente al espejo, con el teléfono delante, muy cerca"></a></li>
-        <li class="recuerdo"><a href="assets/fotos/2025-10.webp"><img src="assets/fotos/2025-10-640.webp" srcset="assets/fotos/2025-10-640.webp 640w, assets/fotos/2025-10.webp 960w" sizes="(min-width:1200px) 19rem, (min-width:768px) 25vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Dos manos entrelazadas, vistas de cerca"></a></li>
+    <section class="section recuerdos" id="recuerdos-2025" aria-labelledby="recuerdos-2025-titulo">
+      <div class="section__intro"><span class="kicker">Recuerdos</span><h2 id="recuerdos-2025-titulo">Nuestro <em>2025</em></h2><p>Desliza para verlas una a una.</p></div>
+      <!-- EDITAR: para quitar una foto, borra su <li>; el contador se ajusta solo. --r es ancho ÷ alto. -->
+      <ul class="recuerdos__lista" role="list" tabindex="0" aria-label="Fotos de 2025">
+        <li class="recuerdo" style="--r:0.750"><img src="assets/fotos/2025-01.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Los dos abrazados junto a una escultura de piedra, bajo un techo de roca"></li>
+        <li class="recuerdo" style="--r:0.750"><img src="assets/fotos/2025-02.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Los dos frente a un espejo: un beso en la mejilla"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2025-03.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Los dos sonríen a la cámara con dos banderas pequeñas sobre la mesa"></li>
+        <li class="recuerdo" style="--r:0.750"><img src="assets/fotos/2025-04.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Los dos tomados de la mano frente al espejo de una tienda"></li>
+        <li class="recuerdo" style="--r:0.750"><img src="assets/fotos/2025-05.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Una cruz de piedra iluminada dentro de una cueva"></li>
+        <li class="recuerdo" style="--r:0.563"><img src="assets/fotos/2025-06.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Selfie de los dos muy juntos, con un beso al aire"></li>
+        <li class="recuerdo" style="--r:0.750"><img src="assets/fotos/2025-07.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Reflejo en un espejo, en penumbra, con el teléfono en la mano"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2025-08.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Grupo sonriente en una celebración de cumpleaños con globos y luces"></li>
+        <li class="recuerdo" style="--r:0.750"><img src="assets/fotos/2025-09.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Los dos frente al espejo, con el teléfono delante, muy cerca"></li>
+        <li class="recuerdo" style="--r:0.750"><img src="assets/fotos/2025-10.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Dos manos entrelazadas, vistas de cerca"></li>
       </ul>
+      <div class="recuerdos__barra" hidden>
+        <button class="recuerdos__boton" data-paso="-1" type="button" aria-label="Foto anterior"><svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6 6-6-6 6-6"/></svg></button>
+        <p class="recuerdos__cuenta" aria-live="polite" aria-atomic="true"><span></span><span class="sr-only"></span></p>
+        <button class="recuerdos__boton" data-paso="1" type="button" aria-label="Foto siguiente"><svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </section>
+
+    <section class="section recuerdos" id="recuerdos-2026" aria-labelledby="recuerdos-2026-titulo">
+      <div class="section__intro"><span class="kicker">Recuerdos</span><h2 id="recuerdos-2026-titulo">Nuestro <em>2026</em></h2><p>Desliza para verlas una a una.</p></div>
+      <!-- EDITAR: para quitar una foto, borra su <li>; el contador se ajusta solo. --r es ancho ÷ alto. -->
+      <ul class="recuerdos__lista" role="list" tabindex="0" aria-label="Fotos de 2026">
+        <li class="recuerdo" style="--r:0.749"><img src="assets/fotos/2026-01.webp" width="959" height="1280" loading="lazy" decoding="async" alt="Los dos con las cabezas juntas; ella apoya la cara en las manos"></li>
+        <li class="recuerdo" style="--r:0.750"><img src="assets/fotos/2026-02.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Ella sentada en un salón de belleza, con el cabello suelto"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-03.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Los dos mejilla con mejilla frente a una puerta de madera"></li>
+        <li class="recuerdo" style="--r:0.563"><img src="assets/fotos/2026-04.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Ella sonríe con un ramo de rosas, junto a globos y regalos"></li>
+        <li class="recuerdo" style="--r:0.750"><img src="assets/fotos/2026-05.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Ella muestra una cartera color vino"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-06.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Los dos sonríen abrazados en una calle iluminada de noche"></li>
+        <li class="recuerdo" style="--r:0.965"><img src="assets/fotos/2026-07.webp" width="1235" height="1280" loading="lazy" decoding="async" alt="Un brindis con dos copas de bebida roja"></li>
+        <li class="recuerdo" style="--r:0.750"><img src="assets/fotos/2026-08.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Ella bebe de una copa en la mesa de un restaurante"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-09.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Ella sonríe en la mesa, con una pizza al frente"></li>
+        <li class="recuerdo" style="--r:0.750"><img src="assets/fotos/2026-10.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Mesa con globos, rosas, regalos y un tiburón de peluche"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-11.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Los dos en un sillón entre flores; ella levanta el pulgar"></li>
+        <li class="recuerdo" style="--r:0.750"><img src="assets/fotos/2026-12.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Ella hace la señal de paz en un jardín con luces"></li>
+        <li class="recuerdo" style="--r:0.750"><img src="assets/fotos/2026-13.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Los dos abrazados frente a un espejo, entre plantas y luces"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-14.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Los dos abrazados bajo flores colgantes"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-15.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Los dos sonríen en un sillón rodeados de flores"></li>
+        <li class="recuerdo" style="--r:0.750"><img src="assets/fotos/2026-16.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Los dos de pie sobre una escultura con forma de mano; ella saluda"></li>
+        <li class="recuerdo" style="--r:0.750"><img src="assets/fotos/2026-17.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Un beso sobre la escultura con forma de mano"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-18.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Los dos abrazados junto a la escultura de un burro"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-19.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Ella con trenza, la mano en la mejilla y un anillo"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-20.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Ella lanza un beso de cerca, con el anillo a la vista"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-21.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Los dos bajo un techo de madera; ella le toma la cara"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-22.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Dos bandejas con hamburguesa y papas fritas"></li>
+        <li class="recuerdo" style="--r:0.750"><img src="assets/fotos/2026-23.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Los dos sentados juntos sobre la escultura con forma de mano"></li>
+        <li class="recuerdo" style="--r:0.750"><img src="assets/fotos/2026-24.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Los dos de pie sobre la mano gigante, con las montañas al fondo"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-25.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Los dos con una bolsa de algodón de azúcar"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-26.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Los dos en una cabina de la rueda; ella pone cara de sorpresa"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-27.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Los dos en la cabina; ella hace la señal de paz"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-28.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Él le da un beso en la mejilla y ella abre la boca, sorprendida"></li>
+        <li class="recuerdo" style="--r:1.333"><video src="assets/video/2026.mp4" poster="assets/video/2026.webp" width="768" height="576" controls muted loop playsinline preload="none" aria-label="Video corto de los dos jugando y dándose besos en la cabina"></video></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-29.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Él se cubre la cara con un personaje de anime en el teléfono, junto a un pingüino de peluche"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-30.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Ella se cubre la cara con un personaje de anime en el teléfono"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-31.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Los dos se miran de cerca en la oscuridad"></li>
+        <li class="recuerdo" style="--r:0.749"><img src="assets/fotos/2026-32.webp" width="959" height="1280" loading="lazy" decoding="async" alt="Los dos con lentes, muy juntos"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-33.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Los dos recostados entre peluches"></li>
+        <li class="recuerdo" style="--r:0.563"><img src="assets/fotos/2026-34.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Los dos abrazados frente a una rueda de la fortuna"></li>
+        <li class="recuerdo" style="--r:1.333"><img src="assets/fotos/2026-35.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Los dos del brazo, vistos de cerca"></li>
+      </ul>
+      <div class="recuerdos__barra" hidden>
+        <button class="recuerdos__boton" data-paso="-1" type="button" aria-label="Foto anterior"><svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6 6-6-6 6-6"/></svg></button>
+        <p class="recuerdos__cuenta" aria-live="polite" aria-atomic="true"><span></span><span class="sr-only"></span></p>
+        <button class="recuerdos__boton" data-paso="1" type="button" aria-label="Foto siguiente"><svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </div>
     </section>
 
     <section class="section album" id="album" aria-labelledby="album-titulo">
@@ -138,15 +191,6 @@
       <a class="button button--light" href="#carta">Volver a leer la carta <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
     </section>
   </main>
-  <dialog class="visor" id="visor" aria-label="Fotos de 2025">
-    <img class="visor__foto" id="visor-foto" alt="">
-    <div class="visor__barra">
-      <button class="visor__boton" id="visor-anterior" type="button" aria-label="Foto anterior"><svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6 6-6-6 6-6"/></svg></button>
-      <p class="visor__cuenta" id="visor-cuenta" aria-live="polite" aria-atomic="true"></p>
-      <button class="visor__boton" id="visor-siguiente" type="button" aria-label="Foto siguiente" autofocus><svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-      <button class="visor__boton" id="visor-cerrar" type="button">Cerrar</button>
-    </div>
-  </dialog>
   <footer class="footer">Hecho con amor para recordar.</footer>
 </body>
 </html>

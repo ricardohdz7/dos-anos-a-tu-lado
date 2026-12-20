@@ -203,79 +203,56 @@
     hearts(remember.parentElement, 3);
   });
 
-  // Recuerdos: sin JavaScript cada miniatura es un enlace a la foto completa.
-  const thumbs = [...document.querySelectorAll(".recuerdos__lista a")];
-  if ("IntersectionObserver" in window && !reduced.matches) {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("recuerdo--visible");
-        observer.unobserve(entry.target);
+  // Recuerdos: sin JavaScript la lista se desliza igual; aquí se añaden botones, contador y fundido.
+  document.querySelectorAll(".recuerdos").forEach(section => {
+    const list = section.querySelector(".recuerdos__lista");
+    const slides = [...list.children];
+    const bar = section.querySelector(".recuerdos__barra");
+    const [count, description] = bar.querySelectorAll(".recuerdos__cuenta span");
+    let current = -1;
+    let target = 0;
+    let settled;
+
+    function update() {
+      const index = Math.min(slides.length - 1, Math.max(0, Math.round(list.scrollLeft / list.clientWidth)));
+      if (index === current) return;
+      slides[current]?.classList.remove("recuerdo--actual");
+      slides[current]?.querySelector("video")?.pause();
+      current = index;
+      slides[index].classList.add("recuerdo--actual");
+      const media = slides[index].firstElementChild;
+      count.textContent = `${index + 1} de ${slides.length}`;
+      description.textContent = `: ${media.alt ?? media.getAttribute("aria-label")}`;
+      // Las vecinas se cargan antes de llegar a ellas.
+      for (const near of [index - 1, index + 1]) {
+        slides[near]?.querySelector("img")?.setAttribute("loading", "eager");
       }
-    }, { threshold: 0.15 });
-    thumbs.forEach(thumb => {
-      thumb.parentElement.classList.add("recuerdo--oculto");
-      observer.observe(thumb.parentElement);
-    });
-  }
-
-  const viewer = document.getElementById("visor");
-  if (viewer && typeof viewer.showModal === "function" && thumbs.length) {
-    const photo = document.getElementById("visor-foto");
-    const count = document.getElementById("visor-cuenta");
-    let current = 0;
-    let turn = 0;
-    let touchStart = null;
-
-    async function show(index, fade) {
-      current = (index + thumbs.length) % thumbs.length;
-      const thisTurn = ++turn;
-      const alt = thumbs[current].querySelector("img").alt;
-      count.innerHTML = '<span class="sr-only">Foto </span><span></span><span class="sr-only"></span>';
-      count.children[1].textContent = `${current + 1} de ${thumbs.length}`;
-      count.children[2].textContent = `: ${alt}`;
-      photo.classList.add("visor__foto--oculta");
-      if (fade && !reduced.matches) await new Promise(done => setTimeout(done, 200));
-      if (thisTurn !== turn) return;
-      photo.alt = alt;
-      photo.src = thumbs[current].href;
-      // Si la foto no carga, se muestra igualmente su descripción.
-      try { await photo.decode(); } catch {}
-      if (thisTurn !== turn) return;
-      photo.classList.remove("visor__foto--oculta");
-      new Image().src = thumbs[(current + 1) % thumbs.length].href;
     }
 
-    thumbs.forEach((thumb, index) => {
-      thumb.setAttribute("aria-haspopup", "dialog");
-      thumb.addEventListener("click", event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-        event.preventDefault();
-        show(index, false);
-        viewer.showModal();
-      });
-    });
-    document.getElementById("visor-anterior").addEventListener("click", () => show(current - 1, true));
-    document.getElementById("visor-siguiente").addEventListener("click", () => show(current + 1, true));
-    document.getElementById("visor-cerrar").addEventListener("click", () => viewer.close());
-    viewer.addEventListener("keydown", event => {
-      if (event.key === "ArrowLeft") show(current - 1, true);
-      else if (event.key === "ArrowRight") show(current + 1, true);
-    });
-    // Deslizar con un solo dedo; con dos se respeta el zoom.
-    viewer.addEventListener("touchstart", event => {
-      touchStart = event.touches.length === 1 ? event.touches[0] : null;
+    function go(step) {
+      const next = (target + step + slides.length) % slides.length;
+      const wraps = Math.abs(next - target) > 1;
+      target = next;
+      list.scrollTo({ left: next * list.clientWidth, behavior: reduced.matches || wraps ? "instant" : "smooth" });
+    }
+
+    list.addEventListener("scroll", () => {
+      update();
+      clearTimeout(settled);
+      settled = setTimeout(() => { target = current; }, 150);
     }, { passive: true });
-    viewer.addEventListener("touchend", event => {
-      if (!touchStart || (window.visualViewport?.scale ?? 1) > 1) return;
-      const dx = event.changedTouches[0].clientX - touchStart.clientX;
-      const dy = event.changedTouches[0].clientY - touchStart.clientY;
-      touchStart = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1), true);
+    bar.addEventListener("click", event => {
+      const button = event.target.closest("[data-paso]");
+      if (button) go(Number(button.dataset.paso));
     });
-    viewer.addEventListener("close", () => {
-      turn++;
-      thumbs[current].focus();
+    section.addEventListener("keydown", event => {
+      if (event.target.closest("video")) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      go(event.key === "ArrowLeft" ? -1 : 1);
     });
-  }
+    update();
+    bar.hidden = false;
+    section.classList.add("recuerdos--listo");
+  });
 })();
