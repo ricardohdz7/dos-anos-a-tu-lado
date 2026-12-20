@@ -20,17 +20,17 @@
       <h1>Dos años<br><em>a tu lado</em></h1>
       <div class="envelope" aria-hidden="true"><span class="envelope__seal"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21C5.5 16.4 2 12.9 2 8.6a5.2 5.2 0 0 1 9-3.5l1 1 1-1a5.2 5.2 0 0 1 9 3.5c0 4.3-3.5 7.8-10 12.4Z"/></svg></span></div>
       <a class="button button--light" id="abrir" href="#carta">Abrir <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <p class="cover__hint">Con sonido</p>
     </div>
     <span class="cover__foot" aria-hidden="true">Una carta que se convierte en recuerdos</span>
   </header>
 
-  <!-- EDITAR AUDIO: cuando tengas el archivo, guárdalo en assets/audio/ y escribe su ruta en data-src. -->
-  <audio id="anniversary-audio" preload="none" data-src=""></audio>
+  <audio id="anniversary-audio" preload="none" data-src="assets/audio/apertura.mp3" data-next-src="assets/audio/anchor.mp3"></audio>
   <div class="music-control" id="music-control" hidden>
-    <span class="music-control__title">Anchor · Novo Amor</span>
-    <button class="music-control__button" id="music-toggle" type="button" aria-label="Pausar música" aria-pressed="true">
+    <span class="music-control__title" id="music-title">Audio de apertura</span>
+    <button class="music-control__button" id="music-toggle" type="button" aria-label="Escuchar audio">
       <span class="music-control__icon" aria-hidden="true"></span>
-      <span class="music-control__action">Pausar</span>
+      <span class="music-control__action">Escuchar audio</span>
     </button>
   </div>
 
@@ -65,6 +65,17 @@
         </div>
         <!-- EDITAR FOTO: una de sus primeras fotos juntos. -->
         <figure class="photo photo--portrait" data-pendiente><img src="assets/recuerdo-placeholder.svg" width="800" height="1000" loading="lazy" decoding="async" alt="Espacio para la foto de cómo empezó"><figcaption>Una foto de cómo empezó</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section steps" id="paso-a-paso" aria-labelledby="pasos-titulo">
+      <div class="section__intro"><span class="kicker">Para recordar</span><h2 id="pasos-titulo">Dos años, <em>paso a paso</em></h2><p>Cuatro momentos para contar con tus propias palabras.</p></div>
+      <div class="steps__list">
+        <!-- EDITAR: cada momento y foto se publican al quitar data-pendiente de su article. Cambia el texto, la ruta de la foto y su alt. -->
+        <article class="step" data-pendiente><figure class="photo photo--wide"><img src="assets/recuerdo-placeholder.svg" width="1200" height="800" loading="lazy" decoding="async" alt="Espacio para la foto del momento 1"><figcaption>Una foto de este momento</figcaption></figure><div class="step__text"><span class="step__time">¿Cuándo fue?</span><h3>Tu título aquí</h3><p>Escribe dos frases sobre este momento.</p></div></article>
+        <article class="step" data-pendiente><figure class="photo photo--wide"><img src="assets/recuerdo-placeholder.svg" width="1200" height="800" loading="lazy" decoding="async" alt="Espacio para la foto del momento 2"><figcaption>Una foto de este momento</figcaption></figure><div class="step__text"><span class="step__time">¿Cuándo fue?</span><h3>Tu título aquí</h3><p>Escribe dos frases sobre este momento.</p></div></article>
+        <article class="step" data-pendiente><figure class="photo photo--wide"><img src="assets/recuerdo-placeholder.svg" width="1200" height="800" loading="lazy" decoding="async" alt="Espacio para la foto del momento 3"><figcaption>Una foto de este momento</figcaption></figure><div class="step__text"><span class="step__time">¿Cuándo fue?</span><h3>Tu título aquí</h3><p>Escribe dos frases sobre este momento.</p></div></article>
+        <article class="step" data-pendiente><figure class="photo photo--wide"><img src="assets/recuerdo-placeholder.svg" width="1200" height="800" loading="lazy" decoding="async" alt="Espacio para la foto del momento 4"><figcaption>Una foto de este momento</figcaption></figure><div class="step__text"><span class="step__time">¿Cuándo fue?</span><h3>Tu título aquí</h3><p>Escribe dos frases sobre este momento.</p></div></article>
       </div>
     </section>
 
