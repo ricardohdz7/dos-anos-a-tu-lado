@@ -24,6 +24,16 @@
     <span class="cover__foot" aria-hidden="true">Una carta que se convierte en recuerdos</span>
   </header>
 
+  <!-- EDITAR AUDIO: cuando tengas el archivo, guárdalo en assets/audio/ y escribe su ruta en data-src. -->
+  <audio id="anniversary-audio" preload="none" data-src=""></audio>
+  <div class="music-control" id="music-control" hidden>
+    <span class="music-control__title">Anchor · Novo Amor</span>
+    <button class="music-control__button" id="music-toggle" type="button" aria-label="Pausar música" aria-pressed="true">
+      <span class="music-control__icon" aria-hidden="true"></span>
+      <span class="music-control__action">Pausar</span>
+    </button>
+  </div>
+
   <main>
     <section class="section letter-section" id="carta" aria-labelledby="carta-titulo">
       <div class="section__intro"><span class="kicker">La carta</span><h2 id="carta-titulo" tabindex="-1">Una carta <em>para ti</em></h2></div>

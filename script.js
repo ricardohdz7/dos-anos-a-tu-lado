@@ -5,7 +5,33 @@
   const open = document.getElementById("abrir");
   const title = document.getElementById("carta-titulo");
   const envelope = document.querySelector(".envelope");
+  const audio = document.getElementById("anniversary-audio");
+  const musicControl = document.getElementById("music-control");
+  const musicToggle = document.getElementById("music-toggle");
+  const musicAction = musicToggle?.querySelector(".music-control__action");
+  const audioSrc = audio?.dataset.src?.trim();
   let opening = false;
+  function updateMusicControl() {
+    if (!musicToggle || !musicAction || !audio) return;
+    const playing = !audio.paused && !audio.ended;
+    musicToggle.setAttribute("aria-pressed", String(playing));
+    musicToggle.setAttribute("aria-label", playing ? "Pausar música" : "Reproducir música");
+    musicAction.textContent = playing ? "Pausar" : "Reproducir";
+  }
+  function startMusic() {
+    if (!audio || !audioSrc) return;
+    if (!audio.src) audio.src = audioSrc;
+    if (musicControl) musicControl.hidden = false;
+    audio.play().then(updateMusicControl).catch(updateMusicControl);
+  }
+  musicToggle?.addEventListener("click", () => {
+    if (!audio || !audioSrc) return;
+    if (audio.paused) startMusic();
+    else audio.pause();
+  });
+  audio?.addEventListener("play", updateMusicControl);
+  audio?.addEventListener("pause", updateMusicControl);
+  audio?.addEventListener("ended", updateMusicControl);
   function hearts(parent, count) {
     if (reduced.matches) return;
     parent.querySelectorAll(".heart-float").forEach(heart => heart.remove());
@@ -25,6 +51,7 @@
     }
   }
   open?.addEventListener("click", event => {
+    startMusic();
     if (reduced.matches) {
       setTimeout(() => title?.focus({ preventScroll: true }), 0);
       return;
