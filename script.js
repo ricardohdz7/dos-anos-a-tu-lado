@@ -16,9 +16,6 @@
   const musicToggle = document.getElementById("music-toggle");
   const musicTitle = document.getElementById("music-title");
   const musicAction = musicToggle?.querySelector(".music-control__action");
-  const firstSrc = audio?.dataset.src;
-  const nextSrc = audio?.dataset.nextSrc;
-  let track = "none";
   let started = false;
   let compactTimer;
   let resumeOnReturn = false;
@@ -66,65 +63,22 @@
     }
   }
 
-  function stoppedLabel() {
-    if (audio?.ended && track === "anchor") return "Escuchar otra vez";
-    return track === "anchor" ? "Continuar con música" : "Continuar audio";
-  }
-
-  function playCurrent() {
-    if (!audio || track === "none") return;
-    if (audio.ended) audio.currentTime = 0;
-    let request;
-    try { request = audio.play(); }
-    catch (error) { request = Promise.reject(error); }
-    const requestedTrack = track;
-    Promise.resolve(request).then(() => {
-      if (track !== requestedTrack) return;
+  function play() {
+    audio.play().then(() => {
       started = true;
-      showControl(track === "anchor" ? "Pausar música" : "Pausar audio", true);
-    }).catch(error => {
-      if (track !== requestedTrack) return;
-      if (audio.error || error?.name === "NotSupportedError") {
-        if (track === "intro") startAnchor();
-        else if (musicControl) musicControl.hidden = true;
-      } else {
-        showControl(track === "anchor" ? "Continuar con música" : "Escuchar audio", false);
-      }
+      showControl("Pausar música", true);
+    }).catch(() => {
+      if (audio.error) musicControl.hidden = true;
+      else showControl("Escuchar música", false);
     });
   }
 
-  function startAnchor() {
-    if (!audio || track === "anchor") return;
-    audio.pause();
-    track = "anchor";
-    if (musicTitle) musicTitle.textContent = "Anchor · Novo Amor";
-    if (!nextSrc) {
-      if (musicControl) musicControl.hidden = true;
-      return;
-    }
-    audio.src = nextSrc;
-    audio.load();
-    showControl("Continuar con música", false);
-    playCurrent();
-  }
-
-  function startIntro() {
-    if (!audio || !firstSrc) return;
-    audio.pause();
-    track = "intro";
-    if (musicTitle) musicTitle.textContent = "Audio de apertura";
-    audio.src = firstSrc;
-    audio.load();
-    showControl("Escuchar audio", false);
-    playCurrent();
-  }
-
   // Suena al cargar si el navegador lo permite; si lo bloquea, con el primer toque o tecla.
-  startIntro();
+  play();
   const wakeEvents = ["click", "touchend", "keydown"];
-  function wake() {
-    if (!started) playCurrent();
-    else wakeEvents.forEach(type => document.removeEventListener(type, wake, true));
+  function wake(event) {
+    if (started) wakeEvents.forEach(type => document.removeEventListener(type, wake, true));
+    else if (!musicToggle.contains(event.target)) play();
   }
   wakeEvents.forEach(type => document.addEventListener(type, wake, true));
 
@@ -134,7 +88,7 @@
     scrollTo({ top: 0, behavior: "instant" });
     cover.classList.add("cover--fuera");
     letterTitle.focus({ preventScroll: true });
-    if (!started && track !== "none") showControl(track === "anchor" ? "Continuar con música" : "Escuchar audio", false);
+    if (!started && !audio.error) showControl("Escuchar música", false);
     setTimeout(() => { cover.hidden = true; }, 900);
   }
 
@@ -152,27 +106,20 @@
   });
   envelope.addEventListener("click", () => open.click());
 
-  musicToggle?.addEventListener("click", () => {
-    if (!audio) return;
-    if (track === "none") startIntro();
-    else if (audio.paused || audio.ended) playCurrent();
+  musicToggle.addEventListener("click", () => {
+    if (audio.paused) play();
     else audio.pause();
   });
-  audio?.addEventListener("pause", () => {
-    if (track === "none" || musicControl?.hidden || !audio.paused) return;
-    showControl(stoppedLabel(), false);
+  audio.addEventListener("pause", () => {
+    showControl(audio.ended ? "Escuchar otra vez" : "Continuar con música", false);
   });
-  audio?.addEventListener("ended", () => {
-    if (track === "intro") {
-      startAnchor();
-    } else if (track === "anchor") {
-      showControl("Escuchar otra vez", false);
-    }
+  audio.addEventListener("timeupdate", () => {
+    const title = audio.currentTime < Number(audio.dataset.cambio) ? "Audio de apertura" : "Anchor · Novo Amor";
+    if (musicTitle.textContent === title) return;
+    musicTitle.textContent = title;
+    if (!audio.paused) showControl("Pausar música", true);
   });
-  audio?.addEventListener("error", () => {
-    if (track === "intro") startAnchor();
-    else if (track === "anchor" && musicControl) musicControl.hidden = true;
-  });
+  audio.addEventListener("error", () => { musicControl.hidden = true; });
   document.addEventListener("visibilitychange", () => {
     if (!audio) return;
     if (document.hidden) {
@@ -180,7 +127,7 @@
       if (resumeOnReturn) audio.pause();
     } else if (resumeOnReturn) {
       resumeOnReturn = false;
-      playCurrent();
+      play();
     }
   });
 

@@ -34,7 +34,8 @@
     <div class="cover__luz" aria-hidden="true"></div>
   </header>
 
-  <audio id="anniversary-audio" preload="none" data-src="assets/audio/apertura.mp3" data-next-src="assets/audio/anchor.mp3"></audio>
+  <!-- Una sola pista con el fundido ya mezclado: iPhone no permite cambiar el volumen desde la página. data-cambio: segundo en que domina Anchor. -->
+  <audio id="anniversary-audio" preload="auto" src="assets/audio/musica.mp3" data-cambio="37"></audio>
   <div class="music-control" id="music-control" hidden>
     <span class="music-control__title" id="music-title">Audio de apertura</span>
     <button class="music-control__button" id="music-toggle" type="button" aria-label="Escuchar audio">
