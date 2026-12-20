@@ -202,4 +202,80 @@
     }
     hearts(remember.parentElement, 3);
   });
+
+  // Recuerdos: sin JavaScript cada miniatura es un enlace a la foto completa.
+  const thumbs = [...document.querySelectorAll(".recuerdos__lista a")];
+  if ("IntersectionObserver" in window && !reduced.matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("recuerdo--visible");
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.15 });
+    thumbs.forEach(thumb => {
+      thumb.parentElement.classList.add("recuerdo--oculto");
+      observer.observe(thumb.parentElement);
+    });
+  }
+
+  const viewer = document.getElementById("visor");
+  if (viewer && typeof viewer.showModal === "function" && thumbs.length) {
+    const photo = document.getElementById("visor-foto");
+    const count = document.getElementById("visor-cuenta");
+    let current = 0;
+    let turn = 0;
+    let touchStart = null;
+
+    async function show(index, fade) {
+      current = (index + thumbs.length) % thumbs.length;
+      const thisTurn = ++turn;
+      const alt = thumbs[current].querySelector("img").alt;
+      count.innerHTML = '<span class="sr-only">Foto </span><span></span><span class="sr-only"></span>';
+      count.children[1].textContent = `${current + 1} de ${thumbs.length}`;
+      count.children[2].textContent = `: ${alt}`;
+      photo.classList.add("visor__foto--oculta");
+      if (fade && !reduced.matches) await new Promise(done => setTimeout(done, 200));
+      if (thisTurn !== turn) return;
+      photo.alt = alt;
+      photo.src = thumbs[current].href;
+      // Si la foto no carga, se muestra igualmente su descripción.
+      try { await photo.decode(); } catch {}
+      if (thisTurn !== turn) return;
+      photo.classList.remove("visor__foto--oculta");
+      new Image().src = thumbs[(current + 1) % thumbs.length].href;
+    }
+
+    thumbs.forEach((thumb, index) => {
+      thumb.setAttribute("aria-haspopup", "dialog");
+      thumb.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        show(index, false);
+        viewer.showModal();
+      });
+    });
+    document.getElementById("visor-anterior").addEventListener("click", () => show(current - 1, true));
+    document.getElementById("visor-siguiente").addEventListener("click", () => show(current + 1, true));
+    document.getElementById("visor-cerrar").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") show(current - 1, true);
+      else if (event.key === "ArrowRight") show(current + 1, true);
+    });
+    // Deslizar con un solo dedo; con dos se respeta el zoom.
+    viewer.addEventListener("touchstart", event => {
+      touchStart = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    viewer.addEventListener("touchend", event => {
+      if (!touchStart || (window.visualViewport?.scale ?? 1) > 1) return;
+      const dx = event.changedTouches[0].clientX - touchStart.clientX;
+      const dy = event.changedTouches[0].clientY - touchStart.clientY;
+      touchStart = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1), true);
+    });
+    viewer.addEventListener("close", () => {
+      turn++;
+      thumbs[current].focus();
+    });
+  }
 })();

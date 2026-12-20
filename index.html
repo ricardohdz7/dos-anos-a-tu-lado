@@ -79,6 +79,23 @@
       </div>
     </section>
 
+    <section class="section recuerdos" id="recuerdos-2025" aria-labelledby="recuerdos-titulo">
+      <div class="section__intro"><span class="kicker">Recuerdos</span><h2 id="recuerdos-titulo">Nuestro <em>2025</em></h2><p>Toca una foto para verla completa.</p></div>
+      <!-- EDITAR: para quitar una foto, borra su <li>. Conviene que cada fila siga completa; ver README.md. -->
+      <ul class="recuerdos__lista" role="list">
+        <li class="recuerdo"><a href="assets/fotos/2025-01.webp"><img src="assets/fotos/2025-01-640.webp" srcset="assets/fotos/2025-01-640.webp 640w, assets/fotos/2025-01.webp 960w" sizes="(min-width:1200px) 19rem, (min-width:768px) 25vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Los dos abrazados junto a una escultura de piedra, bajo un techo de roca"></a></li>
+        <li class="recuerdo"><a href="assets/fotos/2025-02.webp"><img src="assets/fotos/2025-02-640.webp" srcset="assets/fotos/2025-02-640.webp 640w, assets/fotos/2025-02.webp 960w" sizes="(min-width:1200px) 19rem, (min-width:768px) 25vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Los dos frente a un espejo: un beso en la mejilla"></a></li>
+        <li class="recuerdo recuerdo--ancho"><a href="assets/fotos/2025-03.webp"><img src="assets/fotos/2025-03-640.webp" srcset="assets/fotos/2025-03-640.webp 640w, assets/fotos/2025-03.webp 1280w" sizes="(min-width:1200px) 33rem, (min-width:768px) 44vw, 92vw" width="640" height="480" loading="lazy" decoding="async" alt="Los dos sonríen a la cámara con dos banderas pequeñas sobre la mesa"></a></li>
+        <li class="recuerdo"><a href="assets/fotos/2025-04.webp"><img src="assets/fotos/2025-04-640.webp" srcset="assets/fotos/2025-04-640.webp 640w, assets/fotos/2025-04.webp 960w" sizes="(min-width:1200px) 19rem, (min-width:768px) 25vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Los dos tomados de la mano frente al espejo de una tienda"></a></li>
+        <li class="recuerdo"><a href="assets/fotos/2025-05.webp"><img src="assets/fotos/2025-05-640.webp" srcset="assets/fotos/2025-05-640.webp 640w, assets/fotos/2025-05.webp 960w" sizes="(min-width:1200px) 19rem, (min-width:768px) 25vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Una cruz de piedra iluminada dentro de una cueva"></a></li>
+        <li class="recuerdo"><a href="assets/fotos/2025-06.webp"><img src="assets/fotos/2025-06-640.webp" srcset="assets/fotos/2025-06-640.webp 640w, assets/fotos/2025-06.webp 720w" sizes="(min-width:1200px) 19rem, (min-width:768px) 25vw, 46vw" width="640" height="1138" loading="lazy" decoding="async" alt="Selfie de los dos muy juntos, con un beso al aire"></a></li>
+        <li class="recuerdo"><a href="assets/fotos/2025-07.webp"><img src="assets/fotos/2025-07-640.webp" srcset="assets/fotos/2025-07-640.webp 640w, assets/fotos/2025-07.webp 960w" sizes="(min-width:1200px) 19rem, (min-width:768px) 25vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Reflejo en un espejo, en penumbra, con el teléfono en la mano"></a></li>
+        <li class="recuerdo recuerdo--ancho"><a href="assets/fotos/2025-08.webp"><img src="assets/fotos/2025-08-640.webp" srcset="assets/fotos/2025-08-640.webp 640w, assets/fotos/2025-08.webp 1280w" sizes="(min-width:1200px) 33rem, (min-width:768px) 44vw, 92vw" width="640" height="480" loading="lazy" decoding="async" alt="Grupo sonriente en una celebración de cumpleaños con globos y luces"></a></li>
+        <li class="recuerdo"><a href="assets/fotos/2025-09.webp"><img src="assets/fotos/2025-09-640.webp" srcset="assets/fotos/2025-09-640.webp 640w, assets/fotos/2025-09.webp 960w" sizes="(min-width:1200px) 19rem, (min-width:768px) 25vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Los dos frente al espejo, con el teléfono delante, muy cerca"></a></li>
+        <li class="recuerdo"><a href="assets/fotos/2025-10.webp"><img src="assets/fotos/2025-10-640.webp" srcset="assets/fotos/2025-10-640.webp 640w, assets/fotos/2025-10.webp 960w" sizes="(min-width:1200px) 19rem, (min-width:768px) 25vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Dos manos entrelazadas, vistas de cerca"></a></li>
+      </ul>
+    </section>
+
     <section class="section album" id="album" aria-labelledby="album-titulo">
       <div class="section__intro"><span class="kicker">Nuestro álbum</span><h2 id="album-titulo">Nuestro <em>álbum</em></h2><p>Dos años caben en muchas fotos. Estas son algunas de mis favoritas.</p></div>
       <div class="album__grid">
@@ -121,6 +138,15 @@
       <a class="button button--light" href="#carta">Volver a leer la carta <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
     </section>
   </main>
+  <dialog class="visor" id="visor" aria-label="Fotos de 2025">
+    <img class="visor__foto" id="visor-foto" alt="">
+    <div class="visor__barra">
+      <button class="visor__boton" id="visor-anterior" type="button" aria-label="Foto anterior"><svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6 6-6-6 6-6"/></svg></button>
+      <p class="visor__cuenta" id="visor-cuenta" aria-live="polite" aria-atomic="true"></p>
+      <button class="visor__boton" id="visor-siguiente" type="button" aria-label="Foto siguiente" autofocus><svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      <button class="visor__boton" id="visor-cerrar" type="button">Cerrar</button>
+    </div>
+  </dialog>
   <footer class="footer">Hecho con amor para recordar.</footer>
 </body>
 </html>
