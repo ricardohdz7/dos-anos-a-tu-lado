@@ -7,7 +7,9 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const open = document.getElementById("abrir");
   const envelope = document.querySelector(".envelope");
-  const letter = document.getElementById("carta");
+  const cover = document.getElementById("portada");
+  const root = document.documentElement;
+  const APERTURA = 4100; // ms; suma de las transiciones de .cover--abriendo en styles.css
   const letterTitle = document.getElementById("carta-titulo");
   const audio = document.getElementById("anniversary-audio");
   const musicControl = document.getElementById("music-control");
@@ -17,11 +19,11 @@
   const firstSrc = audio?.dataset.src;
   const nextSrc = audio?.dataset.nextSrc;
   let track = "none";
-  let opening = false;
+  let started = false;
   let compactTimer;
   let resumeOnReturn = false;
 
-  function hearts(parent, count) {
+  function hearts(parent, count, life = 1100, step = 55) {
     if (reduced.matches || !parent) return;
     parent.querySelectorAll(".heart-float").forEach(heart => heart.remove());
     for (let i = 0; i < count; i++) {
@@ -33,9 +35,9 @@
       shape.setAttribute("d", "M12 21C5.5 16.4 2 12.9 2 8.6a5.2 5.2 0 0 1 9-3.5l1 1 1-1a5.2 5.2 0 0 1 9 3.5c0 4.3-3.5 7.8-10 12.4Z");
       heart.append(shape);
       heart.style.setProperty("--offset", `${(i - (count - 1) / 2) * 34}px`);
-      heart.style.setProperty("--delay", `${i * 55}ms`);
+      heart.style.setProperty("--delay", `${(i * 5 % count) * step}ms`);
       heart.addEventListener("animationend", () => heart.remove(), { once: true });
-      setTimeout(() => heart.remove(), 1100 + i * 55);
+      setTimeout(() => heart.remove(), life + count * step);
       parent.append(heart);
     }
   }
@@ -48,7 +50,8 @@
   }
 
   function showControl(text, playing) {
-    if (!musicControl) return;
+    // Con la carta cerrada no se ofrece el control hasta que el audio haya sonado.
+    if (!musicControl || (!playing && !started && root.classList.contains("cerrada"))) return;
     clearTimeout(compactTimer);
     musicControl.hidden = false;
     musicControl.classList.remove("music-control--compact");
@@ -77,6 +80,7 @@
     const requestedTrack = track;
     Promise.resolve(request).then(() => {
       if (track !== requestedTrack) return;
+      started = true;
       showControl(track === "anchor" ? "Pausar música" : "Pausar audio", true);
     }).catch(error => {
       if (track !== requestedTrack) return;
@@ -112,47 +116,41 @@
     audio.src = firstSrc;
     audio.load();
     showControl("Escuchar audio", false);
-    // Se llama dentro del gesto de Abrir, sin esperar a la animación.
     playCurrent();
   }
 
-  function goToLetter() {
-    if (reduced.matches) {
-      if (location.hash !== "#carta") location.hash = "carta";
-      letterTitle?.focus({ preventScroll: true });
-    } else {
-      try { history.replaceState(null, "", "#carta"); }
-      catch { location.hash = "carta"; }
-      letter?.scrollIntoView({ behavior: "smooth" });
-      letter?.classList.add("letter-section--entered");
-      setTimeout(() => letterTitle?.focus({ preventScroll: true }), 550);
-    }
-    opening = false;
+  // Suena al cargar si el navegador lo permite; si lo bloquea, con el primer toque o tecla.
+  startIntro();
+  const wakeEvents = ["click", "touchend", "keydown"];
+  function wake() {
+    if (!started) playCurrent();
+    else wakeEvents.forEach(type => document.removeEventListener(type, wake, true));
+  }
+  wakeEvents.forEach(type => document.addEventListener(type, wake, true));
+
+  history.scrollRestoration = "manual";
+  function enter() {
+    root.classList.remove("cerrada");
+    scrollTo({ top: 0, behavior: "instant" });
+    cover.classList.add("cover--fuera");
+    letterTitle.focus({ preventScroll: true });
+    if (!started && track !== "none") showControl(track === "anchor" ? "Continuar con música" : "Escuchar audio", false);
+    setTimeout(() => { cover.hidden = true; }, 900);
   }
 
-  open?.addEventListener("click", event => {
-    if (!audio || !firstSrc) {
-      setTimeout(() => letterTitle?.focus({ preventScroll: true }), 0);
-      return;
-    }
+  open.addEventListener("click", event => {
     event.preventDefault();
-    if (opening) return;
-    opening = true;
-    try { startIntro(); }
-    catch { showControl("Escuchar audio", false); }
-    if (!reduced.matches) {
-      letter?.classList.remove("letter-section--entered");
-      letter?.classList.add("letter-section--arriving");
-    }
-    envelope?.classList.remove("envelope--open");
-    void envelope?.offsetWidth;
-    if (!reduced.matches) {
-      envelope?.classList.add("envelope--open");
-      hearts(open.parentElement, 8);
-    }
-    if (reduced.matches) goToLetter();
-    else setTimeout(goToLetter, 450);
+    if (cover.classList.contains("cover--abriendo")) return;
+    const box = envelope.getBoundingClientRect();
+    // El sobre abierto y su tarjeta quedan centrados; la luz nace del centro de la tarjeta.
+    const top = innerHeight / 2 - box.height * 0.175;
+    cover.style.setProperty("--centro", `${top - box.top}px`);
+    cover.style.setProperty("--luz", `${top + box.height * 0.1}px`);
+    cover.classList.add("cover--abriendo");
+    setTimeout(() => hearts(envelope, 14, 2200, 90), 1300);
+    setTimeout(enter, APERTURA);
   });
+  envelope.addEventListener("click", () => open.click());
 
   musicToggle?.addEventListener("click", () => {
     if (!audio) return;
@@ -175,10 +173,6 @@
     if (track === "intro") startAnchor();
     else if (track === "anchor" && musicControl) musicControl.hidden = true;
   });
-  document.querySelector(".skip")?.addEventListener("click", () => {
-    if (firstSrc) showControl("Escuchar audio", false);
-  });
-  if (location.hash === "#carta" && firstSrc) showControl("Escuchar audio", false);
   document.addEventListener("visibilitychange", () => {
     if (!audio) return;
     if (document.hidden) {
@@ -214,7 +208,7 @@
     let settled;
 
     function update() {
-      const index = Math.min(slides.length - 1, Math.max(0, Math.round(list.scrollLeft / list.clientWidth)));
+      const index = Math.min(slides.length - 1, Math.max(0, Math.round(list.scrollLeft / list.clientWidth) || 0));
       if (index === current) return;
       slides[current]?.classList.remove("recuerdo--actual");
       slides[current]?.querySelector("video")?.pause();

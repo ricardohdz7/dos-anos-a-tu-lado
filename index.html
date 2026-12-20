@@ -3,26 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1f0910">
+  <meta name="theme-color" content="#fdeef1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Una carta para ti, mi amor.">
   <title>Para ti, mi amor</title>
   <link rel="icon" href="assets/corazon.svg" type="image/svg+xml">
   <link rel="preload" href="fuentes/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <!-- La carta empieza cerrada; si script.js no carga, la página queda abierta. -->
+  <script>document.documentElement.classList.add("cerrada")</script>
+  <script src="script.js" defer onerror="document.documentElement.classList.remove('cerrada')"></script>
 </head>
 <body>
   <a class="skip" href="#carta">Saltar a la carta</a>
   <header class="cover" id="portada">
+    <div class="cover__fondo" aria-hidden="true"></div>
     <div class="cover__content">
       <p class="eyebrow">Para ti, mi amor</p>
       <h1>Dos años<br><em>a tu lado</em></h1>
-      <div class="envelope" aria-hidden="true"><span class="envelope__seal"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21C5.5 16.4 2 12.9 2 8.6a5.2 5.2 0 0 1 9-3.5l1 1 1-1a5.2 5.2 0 0 1 9 3.5c0 4.3-3.5 7.8-10 12.4Z"/></svg></span></div>
-      <a class="button button--light" id="abrir" href="#carta">Abrir <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-      <p class="cover__hint">Con sonido</p>
+      <div class="envelope" aria-hidden="true">
+        <div class="envelope__hueco"><div class="envelope__tarjeta"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21C5.5 16.4 2 12.9 2 8.6a5.2 5.2 0 0 1 9-3.5l1 1 1-1a5.2 5.2 0 0 1 9 3.5c0 4.3-3.5 7.8-10 12.4Z"/></svg><span>Para ti,<br>mi amor</span></div></div>
+        <div class="envelope__frente"></div>
+        <div class="envelope__solapa"></div>
+        <span class="envelope__seal"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21C5.5 16.4 2 12.9 2 8.6a5.2 5.2 0 0 1 9-3.5l1 1 1-1a5.2 5.2 0 0 1 9 3.5c0 4.3-3.5 7.8-10 12.4Z"/></svg></span>
+      </div>
+      <a class="button" id="abrir" href="#carta">Abrir <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <p class="cover__hint">Toca el sobre · Con sonido</p>
     </div>
     <span class="cover__foot" aria-hidden="true">Una carta que se convierte en recuerdos</span>
+    <div class="cover__luz" aria-hidden="true"></div>
   </header>
 
   <audio id="anniversary-audio" preload="none" data-src="assets/audio/apertura.mp3" data-next-src="assets/audio/anchor.mp3"></audio>
