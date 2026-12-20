@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f0910">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Una carta para ti, mi amor.">
+  <title>Para ti, mi amor</title>
+  <link rel="icon" href="assets/corazon.svg" type="image/svg+xml">
+  <link rel="preload" href="fuentes/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#carta">Saltar a la carta</a>
+  <header class="cover" id="portada">
+    <div class="cover__content">
+      <p class="eyebrow">Para ti, mi amor</p>
+      <h1>Dos años<br><em>a tu lado</em></h1>
+      <div class="envelope" aria-hidden="true"><span class="envelope__seal"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21C5.5 16.4 2 12.9 2 8.6a5.2 5.2 0 0 1 9-3.5l1 1 1-1a5.2 5.2 0 0 1 9 3.5c0 4.3-3.5 7.8-10 12.4Z"/></svg></span></div>
+      <a class="button button--light" id="abrir" href="#carta">Abrir <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <span class="cover__foot" aria-hidden="true">Una carta que se convierte en recuerdos</span>
+  </header>
+
+  <main>
+    <section class="section letter-section" id="carta" aria-labelledby="carta-titulo">
+      <div class="section__intro"><span class="kicker">La carta</span><h2 id="carta-titulo" tabindex="-1">Una carta <em>para ti</em></h2></div>
+      <div class="letter-layout">
+        <div class="letter-paper">
+          <div class="letter-paper__body">
+            <!-- EDITAR: La carta se conserva literalmente de CARTA_ORIGINAL.txt. -->
+            <p>Mi amor, han pasado ya 2 increíbles y hermosos años a tu lado. No sabes lo agradecido que estoy contigo y agradecido con la vida que me ha puesto a tu lado para seguir compartiendo mi tiempo junto a una mujer tan maravillosa y hermosa.</p>
+            <p>Todavía recuerdo esa emoción por vernos la primera vez, y ese mensaje de "Un Valito". Los recuerdo con gran cariño.</p>
+            <p>En estos dos años solo quiero recordarte que te amo. Te amo mucho más desde la primera vez que te escribí "Te amo". ¡Eres la única mujer que quiero en mi vida, a mi lado y para formar algo increíble! ¡Te amo mil veces y te lo recordaría toda la vida!</p>
+            <p class="letter-paper__ending">¡Felices 2 años, amor de mi vida!</p>
+          </div>
+          <!-- EDITAR: Escribe tu firma y elimina data-pendiente. -->
+          <p class="signature" data-pendiente>Tu firma aquí</p>
+        </div>
+        <!-- EDITAR FOTO: cambia src por tu archivo; describe la imagen en alt; elimina data-pendiente. -->
+        <figure class="photo photo--portrait" data-pendiente><img src="assets/recuerdo-placeholder.svg" width="800" height="1000" loading="lazy" decoding="async" alt="Espacio para la foto de la carta"><figcaption>Foto para acompañar la carta</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section beginning" id="comienzo" aria-labelledby="comienzo-titulo">
+      <div class="section__intro"><span class="kicker">Cómo empezó</span><h2 id="comienzo-titulo">La emoción <em>de vernos</em></h2></div>
+      <div class="beginning__grid">
+        <div class="beginning__text">
+          <div class="chat-bubble" aria-label="Mensaje recordado: Un Valito">Un Valito</div>
+          <p>Todavía recuerdo esa emoción por vernos la primera vez, y ese mensaje. Los recuerdo con gran cariño.</p>
+          <!-- EDITAR: agrega 2 o 3 frases personales y elimina data-pendiente. -->
+          <p class="personal" data-pendiente>¿Qué sentiste al verla por primera vez? Escribe aquí tu recuerdo.</p>
+        </div>
+        <!-- EDITAR FOTO: una de sus primeras fotos juntos. -->
+        <figure class="photo photo--portrait" data-pendiente><img src="assets/recuerdo-placeholder.svg" width="800" height="1000" loading="lazy" decoding="async" alt="Espacio para la foto de cómo empezó"><figcaption>Una foto de cómo empezó</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section album" id="album" aria-labelledby="album-titulo">
+      <div class="section__intro"><span class="kicker">Nuestro álbum</span><h2 id="album-titulo">Nuestro <em>álbum</em></h2><p>Dos años caben en muchas fotos. Estas son algunas de mis favoritas.</p></div>
+      <div class="album__grid">
+        <!-- EDITAR: para cada foto cambia src, añade srcset si tienes dos tamaños, describe alt, edita figcaption y elimina data-pendiente. -->
+        <figure class="photo photo--wide" data-pendiente><img src="assets/recuerdo-placeholder.svg" width="1200" height="800" loading="lazy" decoding="async" alt="Espacio para la foto 1 del álbum"><figcaption>01 · Nosotros.</figcaption></figure>
+        <figure class="photo photo--portrait" data-pendiente><img src="assets/recuerdo-placeholder.svg" width="800" height="1000" loading="lazy" decoding="async" alt="Espacio para la foto 2 del álbum"><figcaption>02 · Mi sonido favorito.</figcaption></figure>
+        <figure class="photo photo--square" data-pendiente><img src="assets/recuerdo-placeholder.svg" width="800" height="800" loading="lazy" decoding="async" alt="Espacio para la foto 3 del álbum"><figcaption>03 · Los días sencillos, contigo.</figcaption></figure>
+        <figure class="photo photo--wide" data-pendiente><img src="assets/recuerdo-placeholder.svg" width="1200" height="800" loading="lazy" decoding="async" alt="Espacio para la foto 4 del álbum"><figcaption>04 · Un lugar que ya es nuestro.</figcaption></figure>
+        <figure class="photo photo--square" data-pendiente><img src="assets/recuerdo-placeholder.svg" width="800" height="800" loading="lazy" decoding="async" alt="Espacio para la foto 5 del álbum"><figcaption>05 · Las cosas pequeñas.</figcaption></figure>
+        <figure class="photo photo--portrait" data-pendiente><img src="assets/recuerdo-placeholder.svg" width="800" height="1000" loading="lazy" decoding="async" alt="Espacio para la foto 6 del álbum"><figcaption>06 · Y seguimos.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section love" id="te-amo" aria-labelledby="te-amo-titulo">
+      <span class="kicker">Lo que permanece</span>
+      <h2 class="sr-only" id="te-amo-titulo">Te amo</h2>
+      <p class="love__phrase" id="love-phrase" aria-live="polite">Te amo</p>
+      <p>Te amo mil veces y te lo recordaría toda la vida.</p>
+      <!-- EDITAR: una frase personal sobre algo que hoy amas de ella; elimina data-pendiente. -->
+      <p class="love__personal" data-pendiente>Escribe aquí una razón personal para decirle “Te amo”.</p>
+      <button class="button button--light" type="button" id="recordar">Recuérdamelo <svg class="button__icon button__icon--heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21C5.5 16.4 2 12.9 2 8.6a5.2 5.2 0 0 1 9-3.5l1 1 1-1a5.2 5.2 0 0 1 9 3.5c0 4.3-3.5 7.8-10 12.4Z"/></svg></button>
+    </section>
+
+    <section class="section future" id="lo-que-viene" aria-labelledby="futuro-titulo">
+      <div class="future__grid">
+        <div><span class="kicker">Lo que viene</span><h2 id="futuro-titulo">Algo <em>increíble</em></h2><p>Te quiero en mi vida, a mi lado y para formar algo increíble.</p>
+          <!-- EDITAR: agrega 2 o 3 frases sobre un plan suyo y elimina data-pendiente. -->
+          <p class="personal" data-pendiente>Escribe aquí algo concreto que te gustaría vivir con ella.</p>
+        </div>
+        <!-- EDITAR FOTO: una imagen de ustedes mirando hacia adelante. -->
+        <figure class="photo photo--wide" data-pendiente><img src="assets/recuerdo-placeholder.svg" width="1200" height="800" loading="lazy" decoding="async" alt="Espacio para la foto de lo que viene"><figcaption>Una imagen para mirar adelante</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section closing" id="cierre" aria-labelledby="cierre-titulo">
+      <span class="kicker">Y seguimos</span>
+      <h2 id="cierre-titulo">¡Felices 2 años,<br><em>amor de mi vida!</em></h2>
+      <!-- EDITAR: repite tu firma y elimina data-pendiente. -->
+      <p class="closing__signature" data-pendiente>Tu firma aquí</p>
+      <a class="button button--light" href="#carta">Volver a leer la carta <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
+    </section>
+  </main>
+  <footer class="footer">Hecho con amor para recordar.</footer>
+</body>
+</html>

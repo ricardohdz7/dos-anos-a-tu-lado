@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Lugar para una fotografía</title>
+  <desc id="desc">Ilustración abstracta en tonos vino y crema, a reemplazar por una foto personal.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9d8ce"/><stop offset="1" stop-color="#f8efe7"/></linearGradient>
+    <linearGradient id="shape" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a67883"/><stop offset="1" stop-color="#693549"/></linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="1040" cy="100" r="310" fill="#e2c2bc" opacity=".48"/>
+  <circle cx="130" cy="820" r="360" fill="#c9a5a8" opacity=".4"/>
+  <path d="M0 695C180 565 335 584 500 668c180 92 325 54 700-125v357H0Z" fill="#d3b3b1" opacity=".72"/>
+  <path d="M0 780c231-165 395-99 554-27 191 87 413-27 646-174v321H0Z" fill="url(#shape)" opacity=".77"/>
+  <rect x="48" y="48" width="1104" height="804" rx="4" fill="none" stroke="#fff8ef" stroke-opacity=".72" stroke-width="2"/>
+  <path d="M600 335c-48-64-142-21-129 53 9 53 86 113 129 147 43-34 120-94 129-147 13-74-81-117-129-53Z" fill="none" stroke="#fff9f0" stroke-width="5" opacity=".9"/>
+  <text x="600" y="590" text-anchor="middle" fill="#fff9f0" font-family="Georgia,serif" font-size="30" letter-spacing="7">TU FOTO AQUÍ</text>
+</svg>
